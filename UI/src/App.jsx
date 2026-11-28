@@ -16,7 +16,7 @@ function App() {
     const name = localStorage.getItem('userName')
     return email ? { email, name } : null
   });
-
+ 
   useEffect(() => {
     if (userResponse) {
       localStorage.setItem('userEmail', userResponse.email)

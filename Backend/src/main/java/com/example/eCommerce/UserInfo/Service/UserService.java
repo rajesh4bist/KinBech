@@ -59,6 +59,7 @@ public class UserService {
         if (Objects.equals(currentUser.getPassword(), editAccountDetailsRequestDto.getPassword())) {
             currentUser.setName(editAccountDetailsRequestDto.getName());
             currentUser.setEmail(editAccountDetailsRequestDto.getEmail());
+            userRepository.save(currentUser);
             return mapToEditAccountDetailsDto(currentUser);
         } else {
             throw new RuntimeException("Incorrect Password");
@@ -73,4 +74,12 @@ public class UserService {
     }
 
     //To be used when password is to be changed.
+    public String updatePasswordResponse(UpdatePasswordRequestDto updatePasswordRequestDto) {
+        User currentUser = userRepository.getUserByEmail(updatePasswordRequestDto.getEmail());
+        if (Objects.equals(currentUser.getPassword(), updatePasswordRequestDto.getPassword())){
+            currentUser.setPassword(updatePasswordRequestDto.getPassword());
+        }
+            return null;
+    }
+
 }
