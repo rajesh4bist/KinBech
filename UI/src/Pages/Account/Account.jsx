@@ -53,7 +53,7 @@ const AccountPage = ({ userResponse }) => {
                     <main className="account-content">
 
                         {/* Account Details Section */}
-                        <AccountDetailsSection activeTab={activeTab} profile={profile} />
+                        <AccountDetailsSection activeTab={activeTab} profile={profile} setProfile={setProfile} />
 
                         {/* Security Section */}
                         <SecuritySection activeTab={activeTab} Toggle={Toggle} />

@@ -40,6 +40,15 @@ public class UserController {
         }
     }
 
+    @PostMapping("/verifyPassword")
+    public ResponseEntity<?> verifyPassword(@RequestBody LoginRequest request) {
+        if (userService.passwordMatches(request.getEmail(), request.getPassword())) {
+            return ResponseEntity.ok().build();
+        }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Incorrect password");
+    }
+
+
     @PutMapping("/editAccount")
     public ResponseEntity<?> editAccountDetails(@RequestBody EditAccountDetailsRequestDto editAccountDetailsDto) {
         try {

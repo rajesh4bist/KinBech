@@ -702,6 +702,42 @@ body:has(.account-page-main) {
     color: var(--green-900);
 }
 
+
+/* ---------- Verify / edit modals ---------- */
+.account-modal-safe h3 {
+    color: var(--green-900);
+}
+
+.account-modal-lg {
+    width: min(520px, 100%);
+}
+
+.account-modal-badge {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: rgba(31, 157, 92, 0.18);
+    color: var(--green-700);
+}
+
+.account-modal-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.account-modal-fields + .account-error {
+    margin-top: 10px;
+}
+
+.account-modal .account-field input:not(:focus) {
+    background: #fff;
+    border-color: rgba(12, 42, 27, 0.2);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
     .account-layout {

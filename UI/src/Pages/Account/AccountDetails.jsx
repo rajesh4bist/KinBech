@@ -1,6 +1,7 @@
-import { Link } from 'react-router'
+import EditDetails from './EditAccountDetails'
 
-const AccountDetailsSection = ({ activeTab, profile }) => {
+const AccountDetailsSection = ({ activeTab, setProfile, profile }) => {
+
     return (
         <>
             {activeTab === 'profile' && (
@@ -26,9 +27,7 @@ const AccountDetailsSection = ({ activeTab, profile }) => {
                                 </div>
                             </dl>
                             <div className="account-actions">
-                                <Link to="/account/edit" className="account-btn account-btn-primary">
-                                    Edit Account
-                                </Link>
+                                <EditDetails profile={profile} setProfile={setProfile} />
                             </div>
                         </>
                     )}
