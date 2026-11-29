@@ -6,11 +6,17 @@ import com.example.eCommerce.UserInfo.User;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class UserService {
 
+    private final Map<String, EditGrant> editGrants = new ConcurrentHashMap<>();
     private UserRepository userRepository;
 
     public UserService(UserRepository userRepository) {
@@ -61,24 +67,24 @@ public class UserService {
 
     //To be used when Edit Account is used
     public EditAccountDetailsResponseDto editAccountDetails(EditAccountDetailsRequestDto editAccountDetailsRequestDto) {
+        User currentUser = userRepository.getUserByEmail(editAccountDetailsRequestDto.getCurrentEmail());
 
-        User currentUser = userRepository.getUserByEmail(editAccountDetailsRequestDto.getEmail());
-        if (currentUser == null || !Objects.equals(currentUser.getPassword(), editAccountDetailsRequestDto.getPassword())) {
-            throw new RuntimeException("Incorrect password");
+        if (currentUser == null || !isEditTokenValid(editAccountDetailsRequestDto.getEditToken(), editAccountDetailsRequestDto.getCurrentEmail())) {
+            throw new RuntimeException("Verification expired. Please verify your password again.");
         }
 
         boolean emailChanged = !editAccountDetailsRequestDto.getEmail().equals(currentUser.getEmail());
         if (emailChanged && userRepository.existsByEmail(editAccountDetailsRequestDto.getEmail())) {
-            throw new RuntimeException("That email is already in use.");
+            throw new RuntimeException("This email is already in use.");
         }
-
+        editGrants.remove(editAccountDetailsRequestDto.getEditToken());
         currentUser.setName(editAccountDetailsRequestDto.getName());
         currentUser.setEmail(editAccountDetailsRequestDto.getEmail());
         userRepository.save(currentUser);
         return mapToEditAccountDetailsDto(currentUser);
     }
 
-    private @NonNull EditAccountDetailsResponseDto mapToEditAccountDetailsDto(User currentUser) {
+    private EditAccountDetailsResponseDto mapToEditAccountDetailsDto(User currentUser) {
         EditAccountDetailsResponseDto responseDto = new EditAccountDetailsResponseDto();
         responseDto.setName(currentUser.getName());
         responseDto.setEmail(currentUser.getEmail());
@@ -93,5 +99,32 @@ public class UserService {
         }
         return null;
     }
+
+
+    //Generating a short-time token for validation
+    public String createEditToken(String email, String password) {
+        if (!passwordMatches(email, password)) return null;
+        String token = UUID.randomUUID().toString();
+        editGrants.put(token, new EditGrant(email, Instant.now().plus(5, ChronoUnit.MINUTES)));
+        return token;
+    }
+
+    private boolean consumeEditToken(String token, String email) {
+        EditGrant grant = token == null ? null : editGrants.remove(token); // one-time use
+        return grant != null
+                && grant.email().equals(email)
+                && grant.expiresAt().isAfter(Instant.now());
+    }
+
+    private boolean isEditTokenValid(String token, String email) {
+        EditGrant grant = token == null ? null : editGrants.get(token); // look, don't remove
+        return grant != null
+                && grant.email().equals(email)
+                && grant.expiresAt().isAfter(Instant.now());
+    }
+
+    private record EditGrant(String email, Instant expiresAt) {
+    }
+    //short-time token upto here
 
 }

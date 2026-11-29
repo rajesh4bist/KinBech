@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RequestMapping("/users")
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
@@ -42,10 +44,14 @@ public class UserController {
 
     @PostMapping("/verifyPassword")
     public ResponseEntity<?> verifyPassword(@RequestBody LoginRequest request) {
-        if (userService.passwordMatches(request.getEmail(), request.getPassword())) {
-            return ResponseEntity.ok().build();
+        String token = userService.createEditToken(request.getEmail(), request.getPassword());
+//        if (userService.passwordMatches(request.getEmail(), request.getPassword())) {
+//            return ResponseEntity.ok().build();
+//        }
+        if (token == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Incorrect password");
         }
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Incorrect password");
+        return ResponseEntity.ok(Map.of("editToken", token));
     }
 
 

@@ -8,6 +8,7 @@ const EditDetails = ({ profile, setProfile, onSaved }) => {
     const [password, setPassword] = useState('')
     const [verifyError, setVerifyError] = useState('')
     const [verifying, setVerifying] = useState(false)
+    const [editToken, setEditToken] = useState('')
 
     const [form, setForm] = useState({ name: '', email: '' })
     const [saveError, setSaveError] = useState('')
@@ -25,13 +26,13 @@ const EditDetails = ({ profile, setProfile, onSaved }) => {
         setVerifying(true)
         setVerifyError('')
         try {
-            // TODO (yours): verify the password with your backend. If it's wrong, throw so we land in catch.
             const response = await axios.post('http://localhost:8080/users/verifyPassword', {
-                currentEmail: profile.email,
-                password
+                email: profile.email,
+                password,
             })
+            setEditToken(response.data.editToken)
+            setPassword('')
             setForm({ name: profile.name, email: profile.email })
-            // setPassword('')
             setStep('edit')
         } catch (err) {
             setVerifyError(err.response?.data || 'Incorrect password')
@@ -51,11 +52,11 @@ const EditDetails = ({ profile, setProfile, onSaved }) => {
         setSaving(true)
         setSaveError('')
         try {
-            // TODO (yours): save to your backend and use what the server sends back
             const res = await axios.put('http://localhost:8080/users/editAccount', {
                 currentEmail: profile.email,
                 name: form.name,
-                password
+                email: form.email,
+                editToken,
             })
             const updated = res.data
             // const updated = { ...profile, ...form } // temporary: updates the screen only
