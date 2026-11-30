@@ -13,7 +13,6 @@ const Login = ({ setUserResponse }) => {
     })
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
-    const [Matched, setMatched] = useState(true);
 
 
     const takeUser = (e) => {
@@ -28,13 +27,11 @@ const Login = ({ setUserResponse }) => {
         try {
             setLoading(true)
             const response = await axios.post("http://localhost:8080/users/login", user);
-            if (response) {
-                console.log(response.data);
-                setUserResponse(response.data);
-                navigate("/", { replace: true });
-            } else {
-                setMatched(false);
-            }
+
+            console.log(response.data);
+            setUserResponse(response.data);
+            navigate("/", { replace: true });
+
         } catch (error) {
             setError(error.response?.data || "Unable to connect to server");
         } finally {

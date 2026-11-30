@@ -2,6 +2,7 @@ package com.example.eCommerce.UserInfo.Controller;
 
 import com.example.eCommerce.UserInfo.DTO.*;
 import com.example.eCommerce.UserInfo.Service.UserService;
+import com.example.eCommerce.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,15 +32,14 @@ public class UserController {
 
     @PostMapping("/login")
     public ResponseEntity<?> getUser(@RequestBody LoginRequest request) {
-        try {
-            LoginResponseDto user = userService.getUser(request);
-            if (user == null) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Incorrect password");
-            }
-            return ResponseEntity.ok(user);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+
+        LoginResponseDto user = userService.getUser(request);
+
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).
+                    body("Incorrect password");
         }
+        return ResponseEntity.ok(user);
     }
 
     @PostMapping("/verifyPassword")

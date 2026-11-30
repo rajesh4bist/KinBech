@@ -66,7 +66,7 @@ const EditDetails = ({ profile, setProfile, onSaved }) => {
             localStorage.setItem('userEmail', updated.email)
 
             setProfile(updated)
-            onSaved?.(updated) // optional: lets the parent react, e.g. refresh the header name
+            onSaved?.(updated)
             close()
         } catch (err) {
             setSaveError(err.response?.data || "Couldn't save your changes.")

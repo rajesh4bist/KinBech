@@ -3,6 +3,7 @@ package com.example.eCommerce.UserInfo.Service;
 import com.example.eCommerce.UserInfo.DTO.*;
 import com.example.eCommerce.UserInfo.Repository.UserRepository;
 import com.example.eCommerce.UserInfo.User;
+import com.example.eCommerce.exception.ResourceNotFoundException;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -48,15 +49,27 @@ public class UserService {
     }
 
     public LoginResponseDto getUser(LoginRequest request) {
-        if (userRepository.existsByEmail(request.getEmail())) {
-            User currentUser = userRepository.getUserByEmail(request.getEmail());
-            if (Objects.equals(currentUser.getPassword(), request.getPassword())) {
-                return mapToLoginResponseDto(currentUser);
-            }
-            return null;
-        } else {
-            throw new RuntimeException("User doesn't exist.");
+//        if (userRepository.existsByEmail(request.getEmail())) {
+//            User currentUser = userRepository.getUserByEmail(request.getEmail());
+//            if (Objects.equals(currentUser.getPassword(), request.getPassword())) {
+//                return mapToLoginResponseDto(currentUser);
+//            }
+//            return null;
+//        } else {
+//            throw new ResourceNotFoundException("User with this email doesn't exist.");
+//        }
+
+        User currentUser = userRepository.getUserByEmail(request.getEmail());
+
+        if (currentUser == null) {
+            throw new ResourceNotFoundException("User with this email doesn't exist.");
         }
+
+        if (!Objects.equals(currentUser.getPassword(),
+                request.getPassword())) {
+            return null;
+        }
+        return mapToLoginResponseDto(currentUser);
     }
 
     //Verify the password from user
@@ -109,18 +122,9 @@ public class UserService {
         return token;
     }
 
-    private boolean consumeEditToken(String token, String email) {
-        EditGrant grant = token == null ? null : editGrants.remove(token); // one-time use
-        return grant != null
-                && grant.email().equals(email)
-                && grant.expiresAt().isAfter(Instant.now());
-    }
-
     private boolean isEditTokenValid(String token, String email) {
         EditGrant grant = token == null ? null : editGrants.get(token); // look, don't remove
-        return grant != null
-                && grant.email().equals(email)
-                && grant.expiresAt().isAfter(Instant.now());
+        return grant != null && grant.email().equals(email) && grant.expiresAt().isAfter(Instant.now());
     }
 
     private record EditGrant(String email, Instant expiresAt) {
