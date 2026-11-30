@@ -2,7 +2,6 @@ package com.example.eCommerce.UserInfo.Controller;
 
 import com.example.eCommerce.UserInfo.DTO.*;
 import com.example.eCommerce.UserInfo.Service.UserService;
-import com.example.eCommerce.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,12 +21,8 @@ public class UserController {
 
     @PostMapping("/signup")
     public ResponseEntity<String> createUser(@RequestBody SignupRequest request) {
-        try {
-            userService.createUser(request);
-            return ResponseEntity.ok("User Created");
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        userService.createUser(request);
+        return ResponseEntity.ok("User Created");
     }
 
     @PostMapping("/login")
@@ -57,12 +52,10 @@ public class UserController {
 
     @PutMapping("/editAccount")
     public ResponseEntity<?> editAccountDetails(@RequestBody EditAccountDetailsRequestDto editAccountDetailsDto) {
-        try {
-            EditAccountDetailsResponseDto editAccountDetailsResponseDto = userService.editAccountDetails(editAccountDetailsDto);
-            return ResponseEntity.ok(editAccountDetailsResponseDto);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
+
+        EditAccountDetailsResponseDto editAccountDetailsResponseDto
+                = userService.editAccountDetails(editAccountDetailsDto);
+        return ResponseEntity.ok(editAccountDetailsResponseDto);
     }
 
     @PutMapping("/updatePassword")

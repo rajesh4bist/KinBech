@@ -3,8 +3,10 @@ package com.example.eCommerce.UserInfo.Service;
 import com.example.eCommerce.UserInfo.DTO.*;
 import com.example.eCommerce.UserInfo.Repository.UserRepository;
 import com.example.eCommerce.UserInfo.User;
+import com.example.eCommerce.exception.BadRequestException;
+import com.example.eCommerce.exception.ResourceAlreadyExistsException;
 import com.example.eCommerce.exception.ResourceNotFoundException;
-import org.jspecify.annotations.NonNull;
+import com.example.eCommerce.exception.UnauthorizedException;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -27,10 +29,10 @@ public class UserService {
     public User createUser(SignupRequest request) {
 
         if (!Objects.equals(request.getPassword(), request.getConfirmPassword())) {
-            throw new RuntimeException("Passwords do not match");
+            throw new BadRequestException("Passwords do not match");
         }
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new BadRequestException("Email already exists");
         }
         User user = new User();
         user.setName(request.getName());
@@ -82,14 +84,24 @@ public class UserService {
     public EditAccountDetailsResponseDto editAccountDetails(EditAccountDetailsRequestDto editAccountDetailsRequestDto) {
         User currentUser = userRepository.getUserByEmail(editAccountDetailsRequestDto.getCurrentEmail());
 
-        if (currentUser == null || !isEditTokenValid(editAccountDetailsRequestDto.getEditToken(), editAccountDetailsRequestDto.getCurrentEmail())) {
-            throw new RuntimeException("Verification expired. Please verify your password again.");
+        if (
+                currentUser == null ||
+                        !isEditTokenValid(editAccountDetailsRequestDto.getEditToken(),
+                                editAccountDetailsRequestDto.getCurrentEmail())) {
+
+            throw new UnauthorizedException(
+                    "Verification expired. Please verify your password again."
+            );
         }
 
         boolean emailChanged = !editAccountDetailsRequestDto.getEmail().equals(currentUser.getEmail());
+
         if (emailChanged && userRepository.existsByEmail(editAccountDetailsRequestDto.getEmail())) {
-            throw new RuntimeException("This email is already in use.");
+            throw new ResourceAlreadyExistsException(
+                    "This email is already in use."
+            );
         }
+
         editGrants.remove(editAccountDetailsRequestDto.getEditToken());
         currentUser.setName(editAccountDetailsRequestDto.getName());
         currentUser.setEmail(editAccountDetailsRequestDto.getEmail());
