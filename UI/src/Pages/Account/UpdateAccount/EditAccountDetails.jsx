@@ -35,7 +35,7 @@ const EditDetails = ({ profile, setProfile, onSaved }) => {
             setForm({ name: profile.name, email: profile.email })
             setStep('edit')
         } catch (err) {
-            setVerifyError(err.response?.data || 'Incorrect password')
+            setVerifyError(err.response?.data || 'Unable to connect to the server. Please try again later!')
         } finally {
             setVerifying(false)
             console.log(profile);

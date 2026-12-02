@@ -1,4 +1,4 @@
-import EditDetails from './EditAccountDetails'
+import EditDetails from '../UpdateAccount/EditAccountDetails'
 
 const AccountDetailsSection = ({ activeTab, setProfile, profile }) => {
 

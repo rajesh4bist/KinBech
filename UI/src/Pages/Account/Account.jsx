@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react'
 import './AccountPage.css'
-import AccountDetailsSection from './AccountDetails'
-import SecuritySection from './SecuritySection'
-import NotificationsSection from './NotificationsSection'
-import SellProducts from './SellProductsSection'
-import DeleteSection from './DeleteSection'
-import DeleteConfirmation from './DeleteConfirmation'
+import AccountDetailsSection from './AccountSections/AccountDetails'
+import SecuritySection from './AccountSections/SecuritySection'
+import NotificationsSection from './AccountSections/NotificationsSection'
+import SellProducts from './AccountSections/SellProductsSection'
+import DeleteSection from './AccountSections/DeleteSection'
+import DeleteConfirmation from './AccountSections/DeleteConfirmation'
 import ProfileHeader from './ProfileMainHeader'
-import SideBar from './SideBar'
+import SideBar from './AccountSections/SideBar'
 
 
 const Toggle = ({ checked, onChange, label }) => (
