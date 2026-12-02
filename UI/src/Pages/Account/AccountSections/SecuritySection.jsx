@@ -55,12 +55,20 @@ const SecuritySection = ({ activeTab, Toggle, profile }) => {
                                     </small>
                                 </label>
                             </div>
-                            <small className="account-error" aria-live="polite">
+                            {/* <small className="account-error" aria-live="polite">
                                 {error ? error : ""}
+                            </small> */}
+
+
+                            <small className={`response-main ${error ? 'account-error' : responseMessage ? 'account-response' : ''}`}
+                                aria-live="polite">
+                                {error || responseMessage}
                             </small>
-                            <small aria-live="polite">
+
+
+                            {/* <small className='account-response' aria-live="polite">
                                 {responseMessage ? responseMessage : ""}
-                            </small>
+                            </small> */}
                             <div className="account-actions">
                                 {/* { } */}
                                 <UpdatePassword

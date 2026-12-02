@@ -123,7 +123,7 @@ public class UserService {
             if (Objects.equals(
                     updatePasswordRequestDto.getNextPassword(),
                     updatePasswordRequestDto.getConfirmPassword())) {
-                currentUser.setPassword(updatePasswordRequestDto.getPassword());
+                currentUser.setPassword(updatePasswordRequestDto.getNextPassword());
                 userRepository.save(currentUser);
             } else {
                 throw new BadRequestException("Passwords don't match");
