@@ -8,17 +8,26 @@ const SecuritySection = ({ activeTab, Toggle, profile }) => {
     const [passwords, setPasswords] = useState({ current: '', next: '', confirm: '' })
     const [responseMessage, setResponseMessage] = useState('');
     const [error, setError] = useState('');
+    const [showSuccess, setShowSuccess] = useState(false);
 
     const passwordsMismatch = passwords.confirm !== '' && passwords.next !== passwords.confirm
 
     const handlePasswordSubmit = (e) => {
-        e.preventDefault()
+        e.preventDefault();
         if (passwordsMismatch) return;
 
     }
     const handlePasswordSuccess = () => {
         setPasswords({ current: '', next: '', confirm: '' });
         setError('');
+        // setResponseMessage('');
+        setResponseMessage('');
+
+        setShowSuccess(true);
+
+        setTimeout(() => {
+            setShowSuccess(false);
+        }, 3000);
     };
 
     const handlePasswordChange = (e) => {
@@ -105,6 +114,13 @@ const SecuritySection = ({ activeTab, Toggle, profile }) => {
                             </div>
                         </div>
                     </section>
+
+                    {showSuccess && (
+                        <div className="success-toast">
+                            <span>✓</span>
+                            Password updated successfully!
+                        </div>
+                    )}
                 </>
             )}
 

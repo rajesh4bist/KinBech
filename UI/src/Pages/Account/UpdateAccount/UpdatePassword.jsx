@@ -41,4 +41,4 @@ const UpdatePassword = ({ profile, passwords, setError, setResponseMessage, pass
         </>
     )
 }
-export default UpdatePassword
+export default UpdatePassword;
