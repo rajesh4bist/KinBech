@@ -15,12 +15,16 @@ const SecuritySection = ({ activeTab, Toggle, profile }) => {
         e.preventDefault()
         if (passwordsMismatch) return;
 
-        setPasswords({ current: '', next: '', confirm: '' })
     }
+    const handlePasswordSuccess = () => {
+        setPasswords({ current: '', next: '', confirm: '' });
+        setError('');
+    };
 
     const handlePasswordChange = (e) => {
-        const { name, value } = e.target
-        setPasswords((prev) => ({ ...prev, [name]: value }))
+        const { name, value } = e.target;
+        setPasswords((prev) => ({ ...prev, [name]: value }));
+        setError('');
     }
 
     return (
@@ -51,9 +55,22 @@ const SecuritySection = ({ activeTab, Toggle, profile }) => {
                                     </small>
                                 </label>
                             </div>
+                            <small className="account-error" aria-live="polite">
+                                {error ? error : ""}
+                            </small>
+                            <small aria-live="polite">
+                                {responseMessage ? responseMessage : ""}
+                            </small>
                             <div className="account-actions">
                                 {/* { } */}
-                                <UpdatePassword profile={profile} passwords={passwords} setResponseMessage={setResponseMessage} setError={setError} />
+                                <UpdatePassword
+                                    profile={profile}
+                                    passwords={passwords}
+                                    setResponseMessage={setResponseMessage}
+                                    setError={setError}
+                                    passwordsMismatch={passwordsMismatch}
+                                    onSuccess={handlePasswordSuccess}
+                                />
                             </div>
                         </form>
                     </section>

@@ -1,31 +1,41 @@
 import axios from "axios"
 import { useState } from "react";
 
-const UpdatePassword = ({ profile, passwords, setResponseMessage }) => {
+const UpdatePassword = ({ profile, passwords, setError, setResponseMessage, passwordsMismatch, onSuccess }) => {
 
-    const [updating, setUpdating] = useState(true);
+    const [updating, setUpdating] = useState(false);
 
     const handleSubmit = async (e) => {
-        setUpdating(false);
+        e.preventDefault();
+
+        setUpdating(true);
+        setError('');
+        setResponseMessage('');
         try {
-            const response = axios.put('http://localhost:8080/users/updatePassword', {
+            const response = await axios.put('http://localhost:8080/users/updatePassword', {
                 email: profile.email,
                 password: passwords.current,
                 nextPassword: passwords.next,
                 confirmPassword: passwords.confirm
             });
             setResponseMessage(response.data);
+            onSuccess();
         } catch (error) {
             setError(error.response?.data || "Unable to connect to server");
         } finally {
-            setUpdating(true);
+            setUpdating(false);
         }
     }
 
     return (
         <>
-            <button type="submit" className="account-btn account-btn-primary" onClick={handleSubmit} disabled={updating}>
-                {updating ? 'Update Password' : 'Updating...'}
+            <button
+                type="submit"
+                className="account-btn account-btn-primary"
+                onClick={handleSubmit}
+                disabled={updating || passwordsMismatch || Object.values(passwords).some(p => !p)} >
+
+                {updating ? 'Updating...  ' : 'Update Password'}
                 {/* Update Password */}
             </button>
         </>
