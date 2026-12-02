@@ -56,7 +56,7 @@ const AccountPage = ({ userResponse }) => {
                         <AccountDetailsSection activeTab={activeTab} profile={profile} setProfile={setProfile} />
 
                         {/* Security Section */}
-                        <SecuritySection activeTab={activeTab} Toggle={Toggle} />
+                        <SecuritySection activeTab={activeTab} Toggle={Toggle} profile={profile} />
 
                         {/* Notifications Section */}
                         <NotificationsSection activeTab={activeTab} Toggle={Toggle} />

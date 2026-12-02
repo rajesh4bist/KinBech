@@ -120,9 +120,17 @@ public class UserService {
     public String updatePasswordResponse(UpdatePasswordRequestDto updatePasswordRequestDto) {
         User currentUser = userRepository.getUserByEmail(updatePasswordRequestDto.getEmail());
         if (Objects.equals(currentUser.getPassword(), updatePasswordRequestDto.getPassword())) {
-            currentUser.setPassword(updatePasswordRequestDto.getPassword());
+            if (Objects.equals(
+                    updatePasswordRequestDto.getNextPassword(),
+                    updatePasswordRequestDto.getConfirmPassword())) {
+                currentUser.setPassword(updatePasswordRequestDto.getPassword());
+            } else {
+                throw new BadRequestException("Passwords don't match");
+            }
+        } else {
+            throw new BadRequestException("Incorrect password");
         }
-        return null;
+        return "Password updated successfully.";
     }
 
 

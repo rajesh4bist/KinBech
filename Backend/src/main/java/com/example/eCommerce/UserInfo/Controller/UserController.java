@@ -60,12 +60,10 @@ public class UserController {
 
     @PutMapping("/updatePassword")
     public ResponseEntity<?> updatePassword(@RequestBody UpdatePasswordRequestDto passwordRequestDto) {
-        try {
-            String passwordUpdateStatus = userService.updatePasswordResponse(passwordRequestDto);
-            return ResponseEntity.ok("Password changed successfully");
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
+
+        String passwordUpdateStatus = userService.updatePasswordResponse(passwordRequestDto);
+        return ResponseEntity.ok(passwordUpdateStatus);
+
     }
 
     @DeleteMapping("/delete")

@@ -1,10 +1,13 @@
 import { useState } from 'react'
+import UpdatePassword from '../UpdateAccount/UpdatePassword'
 
 
-const SecuritySection = ({ activeTab, Toggle }) => {
+const SecuritySection = ({ activeTab, Toggle, profile }) => {
 
     const [twoFactor, setTwoFactor] = useState(false)
     const [passwords, setPasswords] = useState({ current: '', next: '', confirm: '' })
+    const [responseMessage, setResponseMessage] = useState('');
+    const [error, setError] = useState('');
 
     const passwordsMismatch = passwords.confirm !== '' && passwords.next !== passwords.confirm
 
@@ -49,7 +52,8 @@ const SecuritySection = ({ activeTab, Toggle }) => {
                                 </label>
                             </div>
                             <div className="account-actions">
-                                <button type="submit" className="account-btn account-btn-primary">Update Password</button>
+                                {/* { } */}
+                                <UpdatePassword profile={profile} passwords={passwords} setResponseMessage={setResponseMessage} setError={setError} />
                             </div>
                         </form>
                     </section>
