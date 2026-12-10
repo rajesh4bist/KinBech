@@ -20,7 +20,9 @@ const Login = ({ setUserResponse }) => {
             ...user,
             [e.target.name]: e.target.value
         })
+        setError('');
     }
+
 
     const submit = async (e) => {
         e.preventDefault();
@@ -47,8 +49,8 @@ const Login = ({ setUserResponse }) => {
                 <div className="login-input-fields">
                     <input type="email" placeholder="Email Address" name='email' value={user.email} onChange={takeUser} required />
                     <input type="password" placeholder="Password" name='password' value={user.password} onChange={takeUser} required />
+
                     <Link to="#" className="login-forgot">Forgot password?</Link>
-                    {!Matched && <p className='no-match-field' style={{ color: "red" }}>Wrong Password</p>}
                     {error && <p className='error-field' style={{ color: "red" }}>{error}</p>}
                 </div>
                 <div>
