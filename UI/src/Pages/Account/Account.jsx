@@ -23,7 +23,7 @@ const Toggle = ({ checked, onChange, label }) => (
     </button>
 )
 
-const AccountPage = ({ userResponse }) => {
+const AccountPage = ({ userResponse, setUserResponse }) => {
     const [activeTab, setActiveTab] = useState('profile')
 
     const [profile, setProfile] = useState(null)
@@ -70,9 +70,11 @@ const AccountPage = ({ userResponse }) => {
                 </div>
 
                 {/* Delete Confirmation Section */}
-                <DeleteConfirmation 
-                showDeleteModal={showDeleteModal} 
-                setShowDeleteModal={setShowDeleteModal} email={profile?.email} onDeleted={onDeleted} />
+                <DeleteConfirmation
+                    showDeleteModal={showDeleteModal}
+                    setShowDeleteModal={setShowDeleteModal}
+                    email={profile?.email}
+                    onDeleted={() => setUserResponse?.(null)} />
             </div>
         </>
     )

@@ -16,7 +16,7 @@ function App() {
     const name = localStorage.getItem('userName')
     return email ? { email, name } : null
   });
- 
+
   useEffect(() => {
     if (userResponse) {
       localStorage.setItem('userEmail', userResponse.email)
@@ -38,7 +38,7 @@ function App() {
           <Route path='cart' element={<Cart />}></Route>
           <Route path='signup' element={<SignUp />}></Route>
           <Route path='login' element={<Login setUserResponse={setUserResponse} />}></Route>
-          <Route path='account' element={<AccountPage userResponse={userResponse} />}></Route>
+          <Route path='account' element={<AccountPage userResponse={userResponse} setUserResponse={setUserResponse} />}></Route>
         </Routes>
       </main>
     </>
