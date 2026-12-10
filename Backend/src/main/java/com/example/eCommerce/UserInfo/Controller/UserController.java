@@ -66,7 +66,7 @@ public class UserController {
 
     }
 
-    @DeleteMapping("/delete")
+    @DeleteMapping("/deleteAccount")
     public ResponseEntity<?> deleteUser() {
         return null;
     }

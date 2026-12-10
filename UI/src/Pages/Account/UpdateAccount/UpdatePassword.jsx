@@ -21,7 +21,7 @@ const UpdatePassword = ({ profile, passwords, setError, setResponseMessage, pass
             setResponseMessage(response.data);
             onSuccess();
         } catch (error) {
-            setError(error.response?.data || "Unable to connect to server");
+            setError(error.response?.data || 'Unable to connect to the server. Please try again later!');
         } finally {
             setUpdating(false);
         }

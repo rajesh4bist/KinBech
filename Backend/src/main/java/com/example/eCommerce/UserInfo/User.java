@@ -10,9 +10,19 @@ public class User {
 
     private String name;
 
+    public Boolean getDeleted() {
+        return Deleted;
+    }
+
+    public void setDeleted(Boolean deleted) {
+        Deleted = deleted;
+    }
+
     @Column(unique = true)
     private String email;
     private String password;
+    private Boolean deactivated;
+    private Boolean Deleted;
 
 
     public String getPassword() {
@@ -37,6 +47,14 @@ public class User {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public Boolean getDeactivated() {
+        return deactivated;
+    }
+
+    public void setDeactivated(Boolean deactivated) {
+        this.deactivated = deactivated;
     }
 
     public String getEmail() {

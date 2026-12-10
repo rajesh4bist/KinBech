@@ -70,7 +70,9 @@ const AccountPage = ({ userResponse }) => {
                 </div>
 
                 {/* Delete Confirmation Section */}
-                <DeleteConfirmation showDeleteModal={showDeleteModal} setShowDeleteModal={setShowDeleteModal} />
+                <DeleteConfirmation 
+                showDeleteModal={showDeleteModal} 
+                setShowDeleteModal={setShowDeleteModal} email={profile?.email} onDeleted={onDeleted} />
             </div>
         </>
     )

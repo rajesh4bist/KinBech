@@ -786,6 +786,21 @@ body:has(.account-page-main) {
     }
 }
 
+.account-modal-step {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(12, 42, 27, 0.55);
+}
+
+.account-modal-badge-danger {
+    background: rgba(163, 21, 21, 0.12);
+    color: var(--danger);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
     .account-layout {
